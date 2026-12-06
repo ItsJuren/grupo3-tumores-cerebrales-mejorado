@@ -62,12 +62,41 @@ def recortar_cerebro(img_rgb, margen=4):
     return recorte
 
 # Carga en cache del modelo y sus metadatos:
+# Compatibilidad para modelos guardados en versiones mas recientes de Keras:
+@classmethod
+def _compat_from_config(cls, config):
+    cfg = dict(config)
+    cfg.pop("input_axes", None)
+    cfg.pop("output_axes", None)
+    return cls(**cfg)
+
+tf.keras.initializers.Initializer.from_config = _compat_from_config
+
+# Carga en cache del modelo y sus metadatos:
 @st.cache_resource
 def cargar_modelo_y_meta():
     with open(RUTA_META, "r", encoding="utf-8") as f:
         meta = json.load(f)
     modelo = tf.keras.models.load_model(RUTA_MODELO, compile=False)
     return modelo, meta
+
+# Compatibilidad general para modelos guardados en versiones mas recientes de Keras:
+@classmethod
+def _compat_init_from_config(cls, config):
+    cfg = dict(config)
+    for k in ("input_axes", "output_axes"):
+        cfg.pop(k, None)
+    return cls(**cfg)
+
+@classmethod
+def _compat_layer_from_config(cls, config):
+    cfg = dict(config)
+    for k in ("renorm", "renorm_clipping", "renorm_momentum", "quantization_config"):
+        cfg.pop(k, None)
+    return cls(**cfg)
+
+tf.keras.initializers.Initializer.from_config = _compat_init_from_config
+tf.keras.layers.Layer.from_config = _compat_layer_from_config
 
 # Inferencia con Test-Time Augmentation ligero (original + volteo horizontal):
 def predecir_con_tta(modelo, img_rgb, meta):

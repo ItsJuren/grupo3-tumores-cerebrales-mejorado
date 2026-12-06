@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+seaborn
+pillow
+opencv-python-headless
+scikit-learn
+tqdm
+tensorflow
+streamlit
+ipykernel
