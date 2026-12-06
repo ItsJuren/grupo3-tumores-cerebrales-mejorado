@@ -1,0 +1,7 @@
+experimento,backbone,optimizador,lr_fase2,augmentation,params_totales,tiempo_seg,acc_val,f1_val,acc_test,f1_macro_test,rec_glioma,rec_meningioma,rec_notumor,rec_pituitary
+Exp6_vgg16_lr1e4_AdamW,vgg16,adamw,0.0001,True,14850116,480.6,0.9883,0.988,0.9946,0.9932,1.0,0.9935,0.9951,0.9933
+Exp4_vgg16_lr3e4_Adam,vgg16,adam,0.0003,True,14850116,485.5,0.9778,0.9772,0.9804,0.9756,0.9909,0.951,0.9901,0.9933
+Exp5_vgg16_lr5e5_Adam,vgg16,adam,5e-05,True,14850116,481.3,0.9755,0.9749,0.9839,0.9819,0.9909,0.9575,0.9951,0.9933
+Exp1_VGG16_Mejorado,vgg16,adam,5e-05,True,14850116,336.7,0.9732,0.9722,0.9723,0.9665,0.9545,0.9542,0.9802,0.9867
+Exp2_DenseNet121,densenet121,adam,0.0001,True,7306052,252.7,0.9708,0.97,0.9768,0.9739,0.9818,0.9346,0.9951,0.9933
+Exp3_EfficientNetB0,efficientnetb0,adam,0.0001,True,4384679,177.7,0.9685,0.9677,0.9786,0.9749,1.0,0.9346,0.9951,0.9933

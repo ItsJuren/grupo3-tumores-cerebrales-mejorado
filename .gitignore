@@ -1,0 +1,15 @@
+# Dataset (se descarga desde Zenodo / Kaggle)
+data/
+Training/
+Testing/
+*.zip
+
+# Entorno virtual y cache de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Archivos temporales de PyCharm y Jupyter
+.idea/
+.ipynb_checkpoints/

@@ -1,0 +1,14 @@
+{
+  "experimento": "Exp6_vgg16_lr1e4_AdamW",
+  "backbone": "vgg16",
+  "image_size": 224,
+  "categorias": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "usar_recorte_roi": true,
+  "acc_test": 0.9946,
+  "f1_macro_test": 0.9932
+}
